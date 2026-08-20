@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GAMEZONE - Games</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        🎮 <span>GAME<span>ZONE</span></span>
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="games.html">Games</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#leaderboard">Leaderboard</a>
+        <a href="index.html#about">About</a>
+    </nav>
+
+    <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+
+</header>
+
+<section class="games-page">
+
+    <div class="section-title center">
+
+        <p class="small-title">GAME LIBRARY</p>
+
+        <h1>Choose Your Game</h1>
+
+        <p>Play free browser games instantly.</p>
+
+    </div>
+
+    <div class="search-area">
+
+        <input
+            type="text"
+            id="gameSearch"
+            placeholder="🔍 Search games..."
+            onkeyup="searchGames()"
+        >
+
+    </div>
+
+    <div class="filter-buttons">
+
+        <button onclick="filterGames('all')">All</button>
+        <button onclick="filterGames('arcade')">Arcade</button>
+        <button onclick="filterGames('puzzle')">Puzzle</button>
+        <button onclick="filterGames('action')">Action</button>
+
+    </div>
+
+    <div class="game-grid" id="gameList">
+
+        <div class="game-card game-item" data-category="arcade">
+
+            <div class="game-image snake-bg">🐍</div>
+
+            <div class="game-info">
+
+                <span class="category">ARCADE</span>
+
+                <h3>Snake Game</h3>
+
+                <p>Classic snake game with increasing difficulty.</p>
+
+                <div class="card-bottom">
+
+                    <span>⭐ 4.9</span>
+
+                    <a href="games/snake.html" class="play-btn">
+                        PLAY NOW
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="game-card game-item" data-category="puzzle">
+
+            <div class="game-image tic-bg">⭕</div>
+
+            <div class="game-info">
+
+                <span class="category">PUZZLE</span>
+
+                <h3>Tic-Tac-Toe</h3>
+
+                <p>Beat the computer in this classic strategy game.</p>
+
+                <div class="card-bottom">
+
+                    <span>⭐ 4.8</span>
+
+                    <a href="games/tic-tac-toe.html" class="play-btn">
+                        PLAY NOW
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="game-card game-item" data-category="puzzle">
+
+            <div class="game-image memory-bg">🧠</div>
+
+            <div class="game-info">
+
+                <span class="category">PUZZLE</span>
+
+                <h3>Memory Cards</h3>
+
+                <p>Match all the cards using your memory.</p>
+
+                <div class="card-bottom">
+
+                    <span>⭐ 4.7</span>
+
+                    <a href="games/memory.html" class="play-btn">
+                        PLAY NOW
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="game-card game-item" data-category="action">
+
+            <div class="game-image rps-bg">✊</div>
+
+            <div class="game-info">
+
+                <span class="category">ACTION</span>
+
+                <h3>Rock Paper Scissors</h3>
+
+                <p>Can you beat the computer?</p>
+
+                <div class="card-bottom">
+
+                    <span>⭐ 4.6</span>
+
+                    <a href="games/rock-paper-scissors.html" class="play-btn">
+                        PLAY NOW
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="game-card game-item" data-category="action">
+
+            <div class="game-image space-bg">🚀</div>
+
+            <div class="game-info">
+
+                <span class="category">ACTION</span>
+
+                <h3>Space Shooter</h3>
+
+                <p>Destroy enemies and survive as long as possible.</p>
+
+                <div class="card-bottom">
+
+                    <span>⭐ 4.9</span>
+
+                    <a href="space-shooter.html" class="play-btn">
+                        PLAY NOW
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>Memory Game - GAMEZONE</title>
+
+<style>
+
+body {
+    background:#07070d;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+}
+
+h1 {
+    color:#00e5ff;
+}
+
+.grid {
+    width:420px;
+    max-width:90%;
+    margin:30px auto;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+.card {
+    height:90px;
+    background:#7c3cff;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:35px;
+    cursor:pointer;
+}
+
+button {
+    padding:12px 25px;
+    background:#7c3cff;
+    color:white;
+    border:0;
+    border-radius:7px;
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🧠 MEMORY GAME</h1>
+
+<p>Moves: <span id="moves">0</span></p>
+
+<div class="grid" id="grid"></div>
+
+<button onclick="startGame()">RESTART</button>
+
+<button onclick="location.href='../games.html'">
+BACK
+</button>
+
+<script>
+
+const symbols=[
+    "🍎","🍎",
+    "🚀","🚀",
+    "⚽","⚽",
+    "🎮","🎮",
+    "🔥","🔥",
+    "⭐","⭐",
+    "👾","👾",
+    "💎","💎"
+];
+
+let cards=[];
+
+let first=null;
+let second=null;
+let lock=false;
+let moves=0;
+
+function startGame(){
+
+    cards=[...symbols]
+    .sort(()=>Math.random()-0.5);
+
+    first=null;
+    second=null;
+    lock=false;
+    moves=0;
+
+    document.getElementById("moves")
+    .textContent=moves;
+
+    const grid=
+    document.getElementById("grid");
+
+    grid.innerHTML="";
+
+    cards.forEach((symbol,index)=>{
+
+        const card=
+        document.createElement("div");
+
+        card.className="card";
+
+        card.textContent="❓";
+
+        card.onclick=()=>flip(card,symbol);
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+function flip(card,symbol){
+
+    if(lock ||
+       card===first ||
+       card.textContent!=="❓")
+       return;
+
+    card.textContent=symbol;
+
+    if(!first){
+
+        first=card;
+
+        return;
+
+    }
+
+    second=card;
+
+    moves++;
+
+    document.getElementById("moves")
+    .textContent=moves;
+
+    if(first.textContent===second.textContent){
+
+        first=null;
+        second=null;
+
+    }else{
+
+        lock=true;
+
+        setTimeout(()=>{
+
+            first.textContent="❓";
+            second.textContent="❓";
+
+            first=null;
+            second=null;
+
+            lock=false;
+
+        },700);
+
+    }
+
+}
+
+startGame();
+
+</script>
+
+</body>
+
+</html>

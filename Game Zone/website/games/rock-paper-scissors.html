@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>Rock Paper Scissors - GAMEZONE</title>
+
+<style>
+
+body {
+    background:#07070d;
+    color:white;
+    text-align:center;
+    font-family:Arial;
+}
+
+h1 {
+    color:#00e5ff;
+    margin-top:50px;
+}
+
+.choices {
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin:40px 10px;
+    flex-wrap:wrap;
+}
+
+button {
+    padding:20px 30px;
+    background:#7c3cff;
+    color:white;
+    border:0;
+    border-radius:10px;
+    font-size:25px;
+    cursor:pointer;
+}
+
+button:hover {
+    transform:scale(1.05);
+}
+
+#result {
+    font-size:25px;
+    margin:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>✊ ROCK PAPER SCISSORS</h1>
+
+<p>Choose your weapon!</p>
+
+<div class="choices">
+
+<button onclick="play('rock')">✊</button>
+
+<button onclick="play('paper')">📄</button>
+
+<button onclick="play('scissors')">✂️</button>
+
+</div>
+
+<div id="result">
+Make your choice!
+</div>
+
+<p>
+Player Score:
+<span id="player">0</span>
+</p>
+
+<p>
+Computer Score:
+<span id="computer">0</span>
+</p>
+
+<button onclick="location.href='../games.html'">
+BACK
+</button>
+
+<script>
+
+let playerScore=0;
+
+let computerScore=0;
+
+function play(player){
+
+    const options=[
+        "rock",
+        "paper",
+        "scissors"
+    ];
+
+    const computer=
+    options[
+        Math.floor(
+            Math.random()*3
+        )
+    ];
+
+    let result="";
+
+    if(player===computer){
+
+        result="🤝 Draw!";
+
+    }
+    else if(
+
+        (player==="rock" && computer==="scissors") ||
+        (player==="paper" && computer==="rock") ||
+        (player==="scissors" && computer==="paper")
+
+    ){
+
+        result="🎉 You Win!";
+
+        playerScore++;
+
+    }
+    else{
+
+        result="😈 Computer Wins!";
+
+        computerScore++;
+
+    }
+
+    document.getElementById("result")
+    .textContent=
+    `You: ${player} | Computer: ${computer} → ${result}`;
+
+    document.getElementById("player")
+    .textContent=playerScore;
+
+    document.getElementById("computer")
+    .textContent=computerScore;
+
+}
+
+</script>
+
+</body>
+
+</html>
